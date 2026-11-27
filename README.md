@@ -1,37 +1,57 @@
-# Expensalyze
+# Expense Tracker
 
-Expensalyze is a web application for analyzing personal or household expenses. Users upload CSV files of transactions, the app processes the data, and it presents summaries and charts on a dashboard.
+A web application that allows users to upload CSV files of their bank statements, parse transaction data, and visualize spending trends across periods of time.
 
-## Technology stack
+---
 
-- **Python** — application language
-- **Flask** — web framework and routing
-- **pandas** — CSV loading and data processing
-- **matplotlib** — chart generation
+## Features
 
-## Project structure
+- **CSV Import:** Easily upload bank statement exports in standard CSV formats.
+- **Data Parsing & Categorization:** Automatically processes transaction rows (date, description, amount) for clean tracking.
+- **Spending Analytics & Trends:** Visualize spending trends across desired time periods.
+- **Interactive Dashboards:** Clear charts and summaries to help monitor finances.  
 
-```
-expensalyze/
-├── app.py                 # Flask application entry point
-├── requirements.txt       # Python dependencies
-├── templates/             # HTML templates
-├── static/                # CSS, images, and generated charts
-├── services/              # Data processing and visualization
-├── tests/                 # Automated tests
-└── uploads/               # Uploaded CSV files (not committed)
-```
+---
 
-## Setup
+## Tech Stack
 
-```bash
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-```
+- **Frontend:** HTML, CSS
+- **Backend:** Python, Flask
+- **Data Processing:** Pandas, Matplotlib
 
-Then run the Flask app (once `app.py` is implemented):
+---
 
-```bash
-python app.py
-```
+## Getting Started
+
+Follow these instructions to set up and run the project locally on your machine.
+
+### Prerequisites
+
+Make sure you have the following installed:
+- **Python 3.8+** (Download from [python.org](https://www.python.org/))
+- **Git** (For cloning and version control)
+- **pip** (Python package manager, usually comes with Python)
+
+### Installation & Running
+
+1. **Clone the repository:**
+   bash
+   git clone https://github.com/vicenteribeiro-ops/Expense-tracker.git 
+   cd Expense-tracker
+
+2. **Create a virtual environment (Recommended):**
+   ```bash
+   python -m venv venv
+   # On macOS/Linux:
+   source venv/bin/activate
+   # On Windows:
+   venv\Scripts\activate
+
+3. **Install dependencies:**
+   pip install -r requirements.txt
+
+4. **Run the application**:
+   python app.py
+
+5. **Access the app:**
+   Open your browser and navigate to http://localhost:5000.
