@@ -1,0 +1,267 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Expensalyze{% endblock %}
+
+{% block content %}
+<section class="dashboard-page">
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">OVERVIEW</p>
+            <h1>Dashboard</h1>
+            <p class="page-subtitle">
+                Here's what's happening with your finances.
+            </p>
+        </div>
+
+        <a href="/upload" class="button button-primary">
+            + Upload CSV
+        </a>
+    </header>
+
+    <div class="dashboard-toolbar">
+        <div>
+            <span class="toolbar-label">Showing data for</span>
+            <strong>November 2026</strong>
+        </div>
+
+        <button class="button button-secondary" type="button">
+            This month ▾
+        </button>
+    </div>
+
+    <div class="summary-grid">
+        <article class="summary-card">
+            <div class="summary-heading">
+                <span>Total spending</span>
+                <span class="summary-icon red">↘</span>
+            </div>
+
+            <h2>$2,450.80</h2>
+
+            <div class="summary-footer">
+                <span class="trend negative">↓ 8.2%</span>
+                <span>vs. last month</span>
+            </div>
+        </article>
+
+        <article class="summary-card">
+            <div class="summary-heading">
+                <span>Total income</span>
+                <span class="summary-icon green">↗</span>
+            </div>
+
+            <h2>$4,850.00</h2>
+
+            <div class="summary-footer">
+                <span class="trend positive">↑ 12.5%</span>
+                <span>vs. last month</span>
+            </div>
+        </article>
+
+        <article class="summary-card">
+            <div class="summary-heading">
+                <span>Net cash flow</span>
+                <span class="summary-icon purple">$</span>
+            </div>
+
+            <h2>$2,399.20</h2>
+
+            <div class="summary-footer">
+                <span class="trend positive">49.5%</span>
+                <span>of income saved</span>
+            </div>
+        </article>
+    </div>
+
+    <div class="charts-grid">
+        <article class="panel spending-panel">
+            <div class="panel-header">
+                <div>
+                    <h3>Spending trends</h3>
+                    <p>Your spending over the last 6 months</p>
+                </div>
+
+                <span class="panel-menu">•••</span>
+            </div>
+
+            <div class="chart-legend">
+                <span class="legend-dot blue"></span>
+                <span>Expenses</span>
+            </div>
+
+            <div class="chart-placeholder">
+                <div class="chart-y-labels">
+                    <span>$4,000</span>
+                    <span>$3,000</span>
+                    <span>$2,000</span>
+                    <span>$1,000</span>
+                    <span>$0</span>
+                </div>
+
+                <div class="chart-area">
+                    <div class="chart-grid-lines">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <svg class="placeholder-chart" viewBox="0 0 600 220" preserveAspectRatio="none" aria-label="Placeholder spending trend chart">
+                        <defs>
+                            <linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#5278e8" stop-opacity="0.20"/>
+                                <stop offset="100%" stop-color="#5278e8" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+
+                        <path d="M0,150 C60,120 80,160 120,115 S200,90 240,120 S320,70 360,95 S440,130 480,65 S550,90 600,35 L600,220 L0,220 Z"
+                              fill="url(#chart-fill)"/>
+
+                        <path d="M0,150 C60,120 80,160 120,115 S200,90 240,120 S320,70 360,95 S440,130 480,65 S550,90 600,35"
+                              fill="none" stroke="#5278e8" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+
+                    <div class="chart-x-labels">
+                        <span>Jun</span>
+                        <span>Jul</span>
+                        <span>Aug</span>
+                        <span>Sep</span>
+                        <span>Oct</span>
+                        <span>Nov</span>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="panel category-panel">
+            <div class="panel-header">
+                <div>
+                    <h3>Spending by category</h3>
+                    <p>Where your money goes</p>
+                </div>
+
+                <span class="panel-menu">•••</span>
+            </div>
+
+            <div class="donut-placeholder">
+                <div class="donut-chart">
+                    <div class="donut-center">
+                        <span>Total expenses</span>
+                        <strong>$2,450</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-list">
+                <div class="category-row">
+                    <span class="category-name">
+                        <span class="legend-dot blue"></span>
+                        Food & Dining
+                    </span>
+                    <strong>$680.00</strong>
+                </div>
+
+                <div class="category-row">
+                    <span class="category-name">
+                        <span class="legend-dot purple"></span>
+                        Shopping
+                    </span>
+                    <strong>$520.00</strong>
+                </div>
+
+                <div class="category-row">
+                    <span class="category-name">
+                        <span class="legend-dot orange"></span>
+                        Transportation
+                    </span>
+                    <strong>$390.00</strong>
+                </div>
+
+                <div class="category-row">
+                    <span class="category-name">
+                        <span class="legend-dot green"></span>
+                        Other
+                    </span>
+                    <strong>$860.80</strong>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <article class="panel transactions-panel">
+        <div class="panel-header">
+            <div>
+                <h3>Recent transactions</h3>
+                <p>Your latest financial activity</p>
+            </div>
+
+            <a href="/transactions" class="text-link">View all →</a>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="transactions-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th class="amount-column">Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Nov 26, 2026</td>
+                        <td>
+                            <div class="transaction-description">
+                                <span class="transaction-icon food">☕</span>
+                                <strong>Starbucks</strong>
+                            </div>
+                        </td>
+                        <td><span class="category-badge">Food & Dining</span></td>
+                        <td class="amount negative">-$8.50</td>
+                    </tr>
+
+                    <tr>
+                        <td>Nov 25, 2026</td>
+                        <td>
+                            <div class="transaction-description">
+                                <span class="transaction-icon shopping">🛍</span>
+                                <strong>Amazon</strong>
+                            </div>
+                        </td>
+                        <td><span class="category-badge">Shopping</span></td>
+                        <td class="amount negative">-$42.99</td>
+                    </tr>
+
+                    <tr>
+                        <td>Nov 24, 2026</td>
+                        <td>
+                            <div class="transaction-description">
+                                <span class="transaction-icon transport">↗</span>
+                                <strong>Uber</strong>
+                            </div>
+                        </td>
+                        <td><span class="category-badge">Transportation</span></td>
+                        <td class="amount negative">-$18.25</td>
+                    </tr>
+
+                    <tr>
+                        <td>Nov 23, 2026</td>
+                        <td>
+                            <div class="transaction-description">
+                                <span class="transaction-icon income">↓</span>
+                                <strong>Monthly paycheck</strong>
+                            </div>
+                        </td>
+                        <td><span class="category-badge">Income</span></td>
+                        <td class="amount positive">+$2,400.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </article>
+</section>
+{% endblock %}

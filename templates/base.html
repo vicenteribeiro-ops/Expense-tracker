@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Expensalyze{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <a href="/" class="brand">
+                <div class="brand-icon">E</div>
+                <span>expensalyze</span>
+            </a>
+
+            <div class="nav-section">
+                <p class="nav-label">MENU</p>
+
+                <a href="/" class="nav-item {% if request.path == '/' or request.path == '/dashboard' %}active{% endif %}">
+                    <span class="nav-icon">▦</span>
+                    Dashboard
+                </a>
+
+                <a href="/transactions" class="nav-item">
+                    <span class="nav-icon">↔</span>
+                    Transactions
+                </a>
+
+                <a href="/analytics" class="nav-item">
+                    <span class="nav-icon">◫</span>
+                    Analytics
+                </a>
+
+                <a href="/settings" class="nav-item">
+                    <span class="nav-icon">⚙</span>
+                    Settings
+                </a>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="help-card">
+                    <div class="help-icon">?</div>
+                    <div>
+                        <strong>Need help?</strong>
+                        <p>Learn how to manage your finances.</p>
+                    </div>
+                </div>
+
+                <div class="profile">
+                    <div class="avatar">VR</div>
+                    <div class="profile-info">
+                        <strong>Personal Account</strong>
+                        <span>Free plan</span>
+                    </div>
+                    <span class="profile-menu">•••</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

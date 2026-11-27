@@ -1,0 +1,95 @@
+
+{% extends "base.html" %}
+
+{% block title %}Upload Transactions | Expensalyze{% endblock %}
+
+{% block content %}
+<section class="upload-page">
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">GET STARTED</p>
+            <h1>Upload transactions</h1>
+            <p class="page-subtitle">
+                Import your bank transactions to understand your spending.
+            </p>
+        </div>
+    </header>
+
+    <div class="upload-content">
+        <article class="panel upload-panel">
+            <div class="upload-heading">
+                <div class="upload-icon">↑</div>
+                <h2>Import your CSV file</h2>
+                <p>
+                    Upload a bank statement in CSV format to get started.
+                </p>
+            </div>
+
+            <form class="upload-form" action="#" method="post" enctype="multipart/form-data">
+                <label for="csv-file" class="file-drop-area">
+                    <div class="file-icon">▤</div>
+                    <strong>Choose a CSV file</strong>
+                    <span>Click to browse files from your computer</span>
+                    <span class="file-format">CSV files only</span>
+                    <input type="file" id="csv-file" name="file" accept=".csv,text/csv">
+                </label>
+
+                <button type="submit" class="button button-primary upload-submit">
+                    Upload transactions
+                </button>
+            </form>
+
+            <div class="upload-note">
+                <span class="note-icon">ⓘ</span>
+                <p>
+                    Your financial data should remain private.
+                    Never upload files containing bank login credentials.
+                </p>
+            </div>
+        </article>
+
+        <aside class="upload-guide">
+            <h3>How it works</h3>
+
+            <div class="guide-step">
+                <div class="guide-number">1</div>
+                <div>
+                    <strong>Export your transactions</strong>
+                    <p>Download a CSV statement from your bank.</p>
+                </div>
+            </div>
+
+            <div class="guide-step">
+                <div class="guide-number">2</div>
+                <div>
+                    <strong>Upload your file</strong>
+                    <p>Select your CSV file using the upload area.</p>
+                </div>
+            </div>
+
+            <div class="guide-step">
+                <div class="guide-number">3</div>
+                <div>
+                    <strong>Explore your spending</strong>
+                    <p>View your transactions, categories, and trends.</p>
+                </div>
+            </div>
+
+            <div class="format-card">
+                <h4>Supported format</h4>
+                <p>Your CSV should contain these columns:</p>
+
+                <div class="format-columns">
+                    <span>Date</span>
+                    <span>Description</span>
+                    <span>Amount</span>
+                </div>
+
+                <p class="format-example">
+                    Example: 2026-11-25, Grocery Store, -62.30
+                </p>
+            </div>
+        </aside>
+    </div>
+</section>
+{% endblock %}
