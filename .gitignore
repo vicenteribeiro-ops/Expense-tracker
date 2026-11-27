@@ -1,0 +1,30 @@
+# Python virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Uploaded CSV files
+uploads/*
+!uploads/.gitkeep
+*.csv
+
+# Generated chart images
+static/charts/*
+!static/charts/.gitkeep
+
+# Environment files containing secrets
+.env
+.env.*
+!.env.example
